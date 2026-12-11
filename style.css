@@ -211,3 +211,8 @@ body{overflow-x:clip}
  .sw-letter-stage.sw-page-revealed .top .brand>span{visibility:visible}
  .sw-letter-stage.sw-page-revealed .masthead{background:#111210f5}
 }
+
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-letter-stage .hero-label .probe{visibility:hidden}
+ .sw-letter-stage.sw-page-revealed .matrix-screen{pointer-events:none}
+}
