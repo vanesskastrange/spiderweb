@@ -1,0 +1,13 @@
+.hero-jumps{display:flex;gap:18px}
+#buildy{scroll-margin-top:82px}
+.builds{padding:clamp(22px,3vw,39px) 0 12px}
+.builds h2{margin:0 0 12px;font:400 clamp(1.05rem,2vw,1.52rem)/1.2 "Spider Mono",var(--mono);letter-spacing:-.03em}
+.build-board{display:grid;grid-template-columns:minmax(0,.31fr) minmax(0,1fr);align-items:end;justify-items:center;gap:clamp(10px,2.7vw,42px);border:1px solid #33372a;padding:clamp(12px,3vw,46px);background:#20241c;background-image:linear-gradient(to right,#c0e58710 1px,transparent 1px),linear-gradient(to bottom,#c0e58710 1px,transparent 1px);background-size:27px 27px;overflow:hidden}
+.build-device{margin:0;min-width:0;background:#10120f;border:1px solid #575d4e;box-shadow:0 13px 36px #0006;overflow:hidden}
+.build-phone{width:min(100%,233px);padding:clamp(3px,.45vw,7px);border-radius:clamp(9px,1.8vw,22px)}
+.build-desktop{width:min(100%,1000px);padding:clamp(3px,.7vw,10px);border-radius:clamp(5px,1vw,12px)}
+.build-device video{display:block;width:100%;height:auto;background:#111;outline-offset:-2px;cursor:pointer}
+.build-phone video{aspect-ratio:1/2;border-radius:clamp(6px,1.2vw,15px)}
+.build-desktop video{aspect-ratio:1348/926;border-radius:clamp(2px,.4vw,5px)}
+@media(max-width:720px){#buildy{scroll-margin-top:67px}.build-board{gap:clamp(8px,2.4vw,16px);grid-template-columns:minmax(0,.36fr) minmax(0,1fr)}}
+@media(max-width:480px){.hero-jumps{gap:9px}.hero-tail{gap:6px}.hero-tail code{font-size:.66rem}}
