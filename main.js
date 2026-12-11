@@ -67,7 +67,7 @@ if (direct && form) {
     parent.append(node);
     return node;
   }
-  const spider = make('g',{class:'loom-spider','aria-hidden':'true'});
+  const spider = make('g',{class:'loom-spider',role:'button',tabindex:'0','aria-label':'Chytit pavouka'});
   const model = make('g',{transform:'scale(1.02)'},spider);
   const legs = 'M-3 -5 -8 -9 -12 -7 M-3 -3 -10 -4 -14 -1 M-3 -1 -10 1 -13 5 M-3 2 -8 6 -10 10';
   function leg(side, shape) {
@@ -111,7 +111,7 @@ if (direct && form) {
   around(5,1,.85,19); across(4,1.2,15);
   let frame=0,last=null,index=0,progress=0,angle=null,seen=true,paused=false;
   let direction=1,dwell=0,pace=0,flee=0,lastPointer=0;
-  let returning=false, lowerEdge=Infinity;
+  let returning=false, lowerEdge=Infinity, caught=false, aimed=false;
   let position=path[0].points[0],tangent=[1,0];
   const inIntro=()=>document.documentElement.classList.contains('sw-loading');
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
@@ -157,13 +157,14 @@ if (direct && form) {
     frame=requestAnimationFrame(loop);
   }
   function sync(){
-    const run=seen&&!paused&&!document.hidden&&!motion.matches&&!inIntro();
+    const focused=document.activeElement===spider&&spider.matches(':focus-visible');
+    const run=seen&&!paused&&!caught&&!aimed&&!focused&&!document.hidden&&!motion.matches&&!inIntro();
     if(run&&!frame){last=null;frame=requestAnimationFrame(loop);}
     if(!run&&frame){cancelAnimationFrame(frame);frame=0;last=null;svg.classList.remove('loom-walking','loom-startled');}
     visual.dataset.crawling=run?'running':'paused';
   }
   function dodge(e){
-    if(!fine.matches||e.pointerType!=='mouse'||!frame||returning)return;
+    if(caught||aimed||!fine.matches||e.pointerType!=='mouse'||!frame||returning)return;
     if(e.type==='pointermove' && (e.timeStamp-lastPointer<110 || Math.hypot(e.movementX,e.movementY)<2))return;
     lastPointer=e.timeStamp;
     const ctm=svg.getScreenCTM();if(!ctm)return;
@@ -175,6 +176,43 @@ if (direct && form) {
     flee=1.38;dwell=0;
     visual.dataset.lastScare=String((Number(visual.dataset.lastScare)||0)+1);
   }
+  function catchSpider(){
+    if(caught||inIntro())return;
+    caught=true; aimed=false; sync();
+    visual.dataset.crawling='caught';
+    spider.setAttribute('aria-disabled','true');
+    spider.setAttribute('aria-label','Pavouk chycen');
+    spider.setAttribute('tabindex','-1');
+    const [x,y]=position;
+    const a=angle??0;
+    const low=Math.min(531,lowerEdge-17);
+    const candidates=path.flatMap(leg=>leg.points).filter(p=>p[1]>=y+18&&p[1]<=Math.min(y+67,low)&&Math.abs(p[0]-x)<=25);
+    candidates.sort((m,n)=>Math.hypot(m[0]-x,(m[1]-y)-38)-Math.hypot(n[0]-x,(n[1]-y)-38));
+    const [ex,ey]=candidates[0]??[x,Math.max(y,Math.min(y+35,low))];
+    function pose(t){
+      const fall=t*t*(3-2*t);
+      const bounce=t>.72?Math.sin((t-.72)/.28*Math.PI)*3:0;
+      const xx=x+(ex-x)*fall, yy=y+(ey-y)*fall-bounce;
+      spider.setAttribute('transform','translate('+xx.toFixed(2)+' '+yy.toFixed(2)+') rotate('+(a+163*fall).toFixed(2)+')');
+    }
+    function finish(){
+      pose(1); spider.classList.add('spider-dead');
+      const note=visual.querySelector('.spider-note');
+      if(note)note.textContent='// rip, pavouku';
+    }
+    if(motion.matches){finish();return;}
+    const start=performance.now();
+    function fall(now){const t=Math.min(1,(now-start)/510);pose(t);if(t<1)requestAnimationFrame(fall);else finish();}
+    requestAnimationFrame(fall);
+  }
+  hit.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0&&!caught){aimed=true;sync();}});
+  const stopAim=()=>{if(aimed){aimed=false;sync();}};
+  window.addEventListener('pointerup',stopAim,{passive:true});
+  window.addEventListener('pointercancel',stopAim,{passive:true});
+  spider.addEventListener('click',catchSpider);
+  spider.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();catchSpider();}});
+  spider.addEventListener('focus',sync);
+  spider.addEventListener('blur',sync);
   hit.addEventListener('pointerenter',dodge);
   hit.addEventListener('pointermove',dodge);
   render(path[0],0,0);

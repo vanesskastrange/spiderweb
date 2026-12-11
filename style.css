@@ -127,3 +127,8 @@ body{overflow-x:clip}
 
 .section-label{color:var(--lime);font-family:var(--mono);letter-spacing:.025em}
 .section-intro .section-label,.rates-intro .section-label{color:var(--matrix-ink)}
+
+.loom-spider .spider-hit{pointer-events:all;cursor:crosshair;touch-action:manipulation}
+.loom-spider:focus-visible .spider-hit{stroke:var(--lime);stroke-width:1.5;stroke-dasharray:3 3}
+.loom-spider[aria-disabled="true"] .spider-hit{pointer-events:none;stroke:none}
+.loom-spider.spider-dead{filter:grayscale(.73);opacity:.72}
