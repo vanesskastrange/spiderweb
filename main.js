@@ -125,14 +125,14 @@ if (direct && form) {
   let position=path[0].points[0],tangent=[1,0];
   const inIntro=()=>document.documentElement.classList.contains('sw-loading');
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
-  const hit=make('circle',{r:21,cx:0,cy:1,fill:'transparent',class:'spider-hit'},spider);
+  const hit=make('circle',{r:25,cx:0,cy:1,fill:'transparent',class:'spider-hit'},spider);
   function render(leg,d,dt){
     const j=Math.max(1,leg.lengths.findIndex(l=>l>=d));
     const a=leg.points[j-1],b=leg.points[j],segment=leg.lengths[j]-leg.lengths[j-1];
     position=lerp(a,b,segment?Math.max(0,Math.min(1,(d-leg.lengths[j-1])/segment)):0);
     tangent=[b[0]-a[0],b[1]-a[1]];
     const next=90+Math.atan2(tangent[1]*direction,tangent[0]*direction)*180/Math.PI;
-    angle=angle===null?next:angle+(mod(next-angle+180,360)-180)*(1-Math.exp(-dt*(flee>0?12:6)));
+    angle=angle===null?next:angle+(mod(next-angle+180,360)-180)*(1-Math.exp(-dt*(flee>0?19:6)));
     spider.setAttribute('transform','translate('+position[0].toFixed(2)+' '+position[1].toFixed(2)+') rotate('+angle.toFixed(2)+')');
   }
   function loop(now){
@@ -143,8 +143,8 @@ if (direct && form) {
     flee=Math.max(0,flee-dt);
     if(isFleeing)dwell=0;else dwell=Math.max(0,dwell-dt);
     const remain=direction>0?leg.length-progress:progress;
-    const want=dwell>0?0:isFleeing?leg.speed*(1+3.55*Math.min(1,flee/.58)):leg.speed*Math.min(1,Math.max(.32,remain/21));
-    pace+=(want-pace)*(1-Math.exp(-dt*(isFleeing?10:4.7)));
+    const want=dwell>0?0:isFleeing?leg.speed*(1+7.1*Math.min(1,flee/.44)):leg.speed*Math.min(1,Math.max(.32,remain/21));
+    pace+=(want-pace)*(1-Math.exp(-dt*(isFleeing?22:4.7)));
     progress+=dt*pace*direction;
     if((direction>0&&progress>=leg.length)||(direction<0&&progress<=0)){
       const spill=direction>0?progress-leg.length:-progress;
@@ -166,7 +166,7 @@ if (direct && form) {
   }
   function dodge(e){
     if(!fine.matches||e.pointerType!=='mouse'||!frame)return;
-    if(e.type==='pointermove' && (e.timeStamp-lastPointer<160 || Math.hypot(e.movementX,e.movementY)<2))return;
+    if(e.type==='pointermove' && (e.timeStamp-lastPointer<110 || Math.hypot(e.movementX,e.movementY)<2))return;
     lastPointer=e.timeStamp;
     const ctm=svg.getScreenCTM();if(!ctm)return;
     const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(ctm.inverse());
@@ -174,7 +174,7 @@ if (direct && form) {
     const incoming=e.movementX*tangent[0]+e.movementY*tangent[1];
     if(Math.abs(toward)>2)direction=toward>0?-1:1;
     else if(Math.abs(incoming)>1)direction=incoming>=0?1:-1;
-    flee=1.72;dwell=0;
+    flee=1.38;dwell=0;
     visual.dataset.lastScare=String((Number(visual.dataset.lastScare)||0)+1);
   }
   hit.addEventListener('pointerenter',dodge);

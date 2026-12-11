@@ -43,7 +43,7 @@ body{overflow-x:clip}
 .masthead .top .brand,.masthead .top nav a{z-index:1}
 
 @media (hover:hover) and (pointer:fine){.loom-spider .spider-hit{pointer-events:all}}
-.loom-startled .loom-spider .legs{animation-duration:.16s}.loom-startled .loom-spider .right{animation-delay:-.16s}
+.loom-startled .loom-spider .legs{animation-duration:.11s}.loom-startled .loom-spider .right{animation-delay:-.11s}
 
 @font-face{font-family:"Spider Inter";src:url("spider-inter.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:"Spider Mono";src:url("dm-mono.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
@@ -73,3 +73,5 @@ body{overflow-x:clip}
 .rate-value{font:400 .93rem/1.35 "Spider Mono",var(--mono);white-space:nowrap}
 @media(max-width:900px){.rates-inner{grid-template-columns:1fr}.rates-list>div{grid-template-columns:minmax(6.2rem,.8fr) minmax(0,1.45fr) auto}}
 @media(max-width:540px){#ceny{scroll-margin-top:56px}.rates-list>div{grid-template-columns:minmax(0,1fr) auto;row-gap:5px}.rate-value{grid-row:1;grid-column:2}.rate-desc{grid-column:1/-1}}
+
+@media(max-width:440px){.top .brand{gap:6px;font-size:.95rem}.top .brand svg{width:24px;height:24px}.top nav{gap:clamp(7px,2.4vw,14px);padding-right:5px;font-size:.73rem}}
