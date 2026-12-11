@@ -118,7 +118,9 @@ if (direct && form) {
   const hit=make('circle',{r:25,cx:0,cy:1,fill:'transparent',class:'spider-hit'},spider);
   function measureEdge(){
     const m=svg.getScreenCTM();
-    lowerEdge=m&&m.d>0?(visual.getBoundingClientRect().bottom-m.f)/m.d+5:Infinity;
+    const bounds=visual.getBoundingClientRect();
+    const faded=matchMedia('(min-width:721px)').matches?bounds.height*.10:0;
+    lowerEdge=m&&m.d>0?(bounds.bottom-faded-m.f)/m.d+5:Infinity;
   }
   function render(leg,d,dt){
     const j=Math.max(1,leg.lengths.findIndex(l=>l>=d));
