@@ -131,4 +131,6 @@ body{overflow-x:clip}
 .loom-spider .spider-hit{pointer-events:all;cursor:crosshair;touch-action:manipulation}
 .loom-spider:focus-visible .spider-hit{stroke:var(--lime);stroke-width:1.5;stroke-dasharray:3 3}
 .loom-spider[aria-disabled="true"] .spider-hit{pointer-events:none;stroke:none}
-.loom-spider.spider-dead{filter:grayscale(.73);opacity:.72}
+.loom-spider{transition:filter .55s ease,opacity .55s ease}
+.loom-spider.spider-dead{filter:grayscale(1);opacity:.72}
+.catch-thread{stroke:#adbdac;stroke-width:1;stroke-opacity:.82;vector-effect:non-scaling-stroke;pointer-events:none}

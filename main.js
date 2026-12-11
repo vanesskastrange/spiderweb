@@ -185,15 +185,22 @@ if (direct && form) {
     spider.setAttribute('tabindex','-1');
     const [x,y]=position;
     const a=angle??0;
-    const low=Math.min(531,lowerEdge-17);
-    const candidates=path.flatMap(leg=>leg.points).filter(p=>p[1]>=y+18&&p[1]<=Math.min(y+67,low)&&Math.abs(p[0]-x)<=25);
-    candidates.sort((m,n)=>Math.hypot(m[0]-x,(m[1]-y)-38)-Math.hypot(n[0]-x,(n[1]-y)-38));
-    const [ex,ey]=candidates[0]??[x,Math.max(y,Math.min(y+35,low))];
+    const matrix=svg.getScreenCTM();
+    const clip=visual.getBoundingClientRect();
+    const visibleBottom=matrix&&matrix.d>0?(clip.bottom-matrix.f)/matrix.d:552;
+    const endY=Math.max(y,Math.min(y+68,540,visibleBottom-14));
+    const thread=make('line',{class:'catch-thread',x1:x,y1:y,x2:x,y2:y});
+    svg.insertBefore(thread,spider);
     function pose(t){
-      const fall=t*t*(3-2*t);
-      const bounce=t>.72?Math.sin((t-.72)/.28*Math.PI)*3:0;
-      const xx=x+(ex-x)*fall, yy=y+(ey-y)*fall-bounce;
-      spider.setAttribute('transform','translate('+xx.toFixed(2)+' '+yy.toFixed(2)+') rotate('+(a+163*fall).toFixed(2)+')');
+      const slide=Math.min(1,t/.72);
+      const distance=slide*slide*(3-2*slide);
+      const rest=Math.max(0,(t-.72)/.28);
+      const sway=4.5*Math.sin(rest*Math.PI*2)*(1-rest);
+      const xx=x+sway, yy=y+(endY-y)*distance;
+      const tilt=a+(180-a)*distance+sway*3;
+      thread.setAttribute('x2',xx.toFixed(2));
+      thread.setAttribute('y2',yy.toFixed(2));
+      spider.setAttribute('transform','translate('+xx.toFixed(2)+' '+yy.toFixed(2)+') rotate('+tilt.toFixed(2)+')');
     }
     function finish(){
       pose(1); spider.classList.add('spider-dead');
@@ -202,7 +209,7 @@ if (direct && form) {
     }
     if(motion.matches){finish();return;}
     const start=performance.now();
-    function fall(now){const t=Math.min(1,(now-start)/510);pose(t);if(t<1)requestAnimationFrame(fall);else finish();}
+    function fall(now){const t=Math.min(1,(now-start)/930);pose(t);if(t<1)requestAnimationFrame(fall);else finish();}
     requestAnimationFrame(fall);
   }
   hit.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.button===0&&!caught){aimed=true;sync();}});
