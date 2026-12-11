@@ -97,3 +97,10 @@ body{overflow-x:clip}
 .hero .visual::before{display:none}
 @media(min-width:721px){.hero-tail{padding-inline-end:clamp(12px,3vw,46px)}}
 @media(max-width:720px){.hero-tail{flex-wrap:wrap;column-gap:12px;row-gap:0;padding-block:9px}.hero-tail .visual-caption{font-size:.68rem}}
+
+@media(min-width:721px){
+  .hero{--cta-gap:clamp(24px,4.9svh,38px)}
+  .hero-copy h1{margin-bottom:clamp(12px,2.4svh,20px)}
+  .hero-copy .lede{margin-bottom:var(--cta-gap);text-wrap:balance}
+  .hero-tail{margin-top:var(--cta-gap)}
+}
