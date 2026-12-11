@@ -12,5 +12,7 @@
 @media(max-width:720px){#buildy{scroll-margin-top:56px}.build-board{gap:clamp(8px,2.4vw,16px);grid-template-columns:minmax(0,.36fr) minmax(0,1fr)}}
 @media(max-width:480px){.hero-jumps{gap:9px}.hero-tail{gap:6px}.hero-tail code{font-size:.66rem}}
 
+
+#builds-title{margin:0 0 16px;font:400 .875rem/1.5 var(--mono);letter-spacing:.025em}
 [data-build-label]{display:inline-block;color:var(--lime)}
-@media(prefers-reduced-motion:no-preference){[data-build-label].awaiting-type{clip-path:inset(0 100% 0 0);transition:clip-path .77s steps(7,end)}[data-build-label].awaiting-type.is-written{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:no-preference){[data-build-label].type-once{animation:build-type .77s steps(7,end) 1}@keyframes build-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}}
