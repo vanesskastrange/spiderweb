@@ -168,3 +168,12 @@ body{overflow-x:clip}
   .contact h1{font-size:clamp(2.75rem,11vw,5rem);line-height:.98}
   .footer>span{display:none}
 }
+
+.hero-lede-short{display:none}
+@media(max-width:720px){
+  .masthead .top .brand>span,.hero-label,.hero-lede-full{display:none}
+  .hero-lede-short{display:inline}
+  .masthead .top .brand{min-inline-size:44px;min-block-size:44px}
+  .masthead .top .brand svg{inline-size:26px;block-size:26px}
+  .hero-copy h1{margin-top:0}
+}
