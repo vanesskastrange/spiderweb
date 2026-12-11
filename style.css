@@ -89,7 +89,7 @@ body{overflow-x:clip}
   .hero-copy .lede{max-inline-size:min(49ch,57%);margin-bottom:clamp(20px,4.4svh,34px)}
   .hero .visual{inset-inline:0;inset-block:0 2px;mask-image:linear-gradient(to bottom,#000 0%,#000 72%,transparent 100%);background-image:linear-gradient(to right,#a9c46b0b 1px,transparent 1px),linear-gradient(to bottom,#a9c46b0b 1px,transparent 1px)}
   .services .interior{padding-top:clamp(46px,8svh,76px)}
-  .hero .silk{inset:auto;top:clamp(-65px,-5svh,-21px);left:53%;margin:0;transform:translateX(-37%);width:min(78%,clamp(555px,65vw,1050px));height:auto;aspect-ratio:690/550;mask-image:linear-gradient(to right,#0003 1%,#0009 24%,#000 46%)}
+  .hero .silk{inset:auto;top:clamp(-65px,-5svh,-21px);right:-1.6%;margin:0;width:min(81%,clamp(575px,70vw,1140px));height:auto;aspect-ratio:690/550;mask-image:linear-gradient(to right,#0003 1%,#0009 24%,#000 46%)}
 }
 
 .hero-tail .visual-caption{position:static;display:block;margin-left:auto;max-inline-size:100%;text-align:right;line-height:1.55}
