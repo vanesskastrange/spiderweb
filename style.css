@@ -48,7 +48,7 @@ body{overflow-x:clip}
 @font-face{font-family:"Spider Mono";src:url("dm-mono.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
 .hero-copy h1{font-family:"Spider Inter",system-ui,sans-serif;font-weight:400;font-size:clamp(4.65rem,8.85vw,8.15rem);line-height:.98;letter-spacing:-.068em;margin:23px 0 24px}
 .hero-copy h1 .accent{margin-left:.045em}
-.hero-copy .lede{font-family:"Spider Mono",var(--mono);font-size:clamp(.95rem,1.14vw,1.10rem);font-weight:400;line-height:1.55;letter-spacing:-.02em;color:#c0c3b6;margin-bottom:26px}
+.hero-copy .lede{font-family:"Spider Inter",system-ui,sans-serif;font-size:clamp(1rem,1.22vw,1.125rem);font-weight:400;line-height:1.58;letter-spacing:0;color:#c0c3b6;margin-bottom:26px}
 @media(max-width:720px){.hero-copy h1{font-size:clamp(3.25rem,13.2vw,5.25rem);margin:19px 0 17px}.hero-copy .lede{margin-bottom:20px}}
 
 /* A restrained radius with a slightly tighter corner, like a keyed control. */
