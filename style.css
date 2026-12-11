@@ -196,3 +196,10 @@ body{overflow-x:clip}
  .hero .hero-label,.hero-copy h1,.hero-copy h1 .accent,.hero-copy .lede{color:#57eb66}
  .hero .hero-label .probe{background:#57eb66}
 }
+
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-letter-stage .hero{isolation:auto;overflow:visible}
+ .sw-letter-stage .hero-copy,.sw-letter-stage .hero-label{z-index:22}
+ .sw-letter-stage .masthead{z-index:23}
+ .sw-letter-stage .hero-copy .button{visibility:hidden}
+}
