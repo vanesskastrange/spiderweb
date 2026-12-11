@@ -290,7 +290,7 @@ if (direct && form) {
         {offset:.14,opacity:.95,color:'#57eb66',textShadow:'0 0 7px #49ff6577'},
         {offset:.84,opacity:1,textShadow:'0 0 2px #49ff6533'},
         {transform:'translateY(0)',opacity:1,color:getComputedStyle(glyph).color,textShadow:'none'}
-      ],{delay:(i*53)%162,duration:825+(i*19)%160,easing:'cubic-bezier(.31,.1,.36,1)',fill:'forwards'}));
+      ],{delay:(i*53)%250,duration:1340+(i*19)%230,easing:'cubic-bezier(.31,.1,.36,1)',fill:'forwards'}));
     }
   }
   function finish() {
@@ -342,7 +342,7 @@ if (direct && form) {
           ctx.save();ctx.fillStyle=tail;ctx.fillRect(c.x+step*.29,c.y-step*.4,1.15,step*1.75);ctx.restore();
         }
         ctx.fillText(glyph,c.x,c.y);
-        c.y+=step*c.v*(draining?1.82:1);
+        c.y+=step*c.v*(draining?1.12:1);
         if(!draining&&c.y>height+step*(3+c.p*11))c.y=-Math.random()*height*.45;
       }
     }
@@ -364,14 +364,14 @@ if (direct && form) {
     root.classList.add('sw-ready');
     fit();last=0;rainFrame=requestAnimationFrame(paint);
     const letters=prepareLetters();
-    failsafe=setTimeout(finish,3250);
+    failsafe=setTimeout(finish,letters.length?3750:3250);
     hold=setTimeout(()=>{
       if(!active)return;
       const mobileScene=phone.matches&&letters.length>0;
       draining=mobileScene;
-      const duration=mobileScene?1340:1060;
+      const duration=mobileScene?2040:1060;
       flight=mark.animate([{transform:first},{transform:'translate(0px,0px) scale(1)'}],{duration,easing:mobileScene?'cubic-bezier(.42,.05,.22,1)':'cubic-bezier(.69,0,.24,1)',fill:'forwards'});
-      fade=screen.animate([{opacity:1,offset:0},{opacity:1,offset:mobileScene?.31:.12},{opacity:0,offset:1}],{duration,easing:'ease-in-out',fill:'forwards'});
+      fade=screen.animate([{opacity:1,offset:0},{opacity:1,offset:mobileScene?.38:.12},{opacity:0,offset:1}],{duration,easing:'ease-in-out',fill:'forwards'});
       landLetters(letters);
       flight.onfinish=finish;
     },1120);
