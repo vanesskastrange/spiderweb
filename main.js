@@ -359,3 +359,24 @@ if (direct && form) {
     frame=requestAnimationFrame(glide);
   });
 })();
+
+/* Mobile navigation: a small disclosure; links remain native anchors. */
+(() => {
+  const panel=document.querySelector('#primary-menu');
+  const toggle=document.querySelector('.mobile-menu');
+  if(!panel||!toggle)return;
+  const header=toggle.closest('.top');
+  const isSmall=matchMedia('(max-width:720px)');
+  const setOpen=(open,focus=false)=>{
+    toggle.setAttribute('aria-expanded',String(open));
+    header.toggleAttribute('data-open',open);
+    if(focus)toggle.focus();
+  };
+  toggle.hidden=false;
+  header.classList.add('menu-ready');
+  toggle.addEventListener('click',()=>setOpen(toggle.getAttribute('aria-expanded')!=='true'));
+  panel.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false);});
+  document.addEventListener('pointerdown',e=>{if(!header.contains(e.target))setOpen(false);},{passive:true});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&header.hasAttribute('data-open')){e.preventDefault();setOpen(false,true);}});
+  isSmall.addEventListener('change',()=>setOpen(false));
+})();
