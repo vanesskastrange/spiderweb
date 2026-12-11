@@ -252,7 +252,7 @@ if (direct && form) {
   const alphabet='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789{}[]()<>/;:=$#_+-.*&|';
 
   const phone=matchMedia('(max-width:720px)');
-  let letterMoves=[];
+  let letterMoves=[], parked=[], phaseTimer=0, sizeTimer=0;
   function prepareLetters(){
     if(!phone.matches||motion.matches)return [];
     const elements=document.querySelectorAll('.hero-label,.hero-copy h1,.hero-copy .lede');
@@ -281,9 +281,10 @@ if (direct && form) {
   }
 
   function landLetters(letters){
-    if(!phone.matches||motion.matches||!columns.length)return;
+    if(!phone.matches||motion.matches||!columns.length)return 0;
     const field=screen.getBoundingClientRect();
     const taken=new Map();
+    let lastLanding=0;
     for(const glyph of letters){
       const box=glyph.getBoundingClientRect();
       if(!box.width||!box.height)continue;
@@ -304,22 +305,40 @@ if (direct && form) {
       const scale=step/(parseFloat(finalStyle.fontSize)||step);
       const lanePose=(y)=>'translate('+dx+'px,'+y+'px) scale('+scale+')';
       const trail=column.p>.79?'#b8ff9a':column.p>.41?'#57eb66':'#25a244';
+      const delay=((lane*13)%93)+Math.min(140,slot*32);
+      const duration=1280+((lane*29)%170)+Math.min(100,slot*17);
+      lastLanding=Math.max(lastLanding,delay+duration);
+      parked.push({glyph,scale,color:finalStyle.color});
       letterMoves.push(glyph.animate([
         {transformOrigin:'left top',transform:lanePose(dy),opacity:0,color:trail,textShadow:'0 0 7px '+trail},
         {offset:.14,transform:lanePose(dy*.79),opacity:.92,color:trail,textShadow:'0 0 6px '+trail},
         {offset:.48,transform:lanePose(dy*.35),opacity:1,color:trail,textShadow:'0 0 4px '+trail},
-        {offset:.82,transform:'translate(0,0) scale('+scale+')',opacity:1,color:trail,textShadow:'0 0 3px #49ff6555',easing:'steps(2,end)'},
-        {offset:.92,transform:'translate(0,0) scale('+(scale<1?1.055:1)+')',opacity:1,color:finalStyle.color,textShadow:'0 0 4px #49ff6560',easing:'steps(2,end)'},
-        {transform:'translate(0,0) scale(1)',opacity:1,color:finalStyle.color,textShadow:'none'}
-      ],{delay:((lane*13)%93)+Math.min(140,slot*32),duration:1360+((lane*29)%170)+Math.min(100,slot*17),easing:'cubic-bezier(.27,.1,.36,1)',fill:'forwards'}));
+        {offset:.86,transform:'translate(0,0) scale('+scale+')',opacity:1,color:trail,textShadow:'0 0 3px #49ff6555'},
+        {transform:'translate(0,0) scale('+scale+')',opacity:1,color:finalStyle.color,textShadow:'0 0 3px #49ff6544'}
+      ],{delay,duration,easing:'cubic-bezier(.27,.1,.36,1)',fill:'forwards'}));
     }
+    return lastLanding;
+  }
+  function sizeLetters(){
+    if(!active)return;
+    const duration=430;
+    for(const [i,{glyph,scale,color}] of parked.entries()){
+      const settle=(v)=>'translate(0,0) scale('+v+')';
+      letterMoves.push(glyph.animate([
+        {transformOrigin:'left top',transform:settle(scale),color,opacity:1,textShadow:'0 0 3px #49ff6544',easing:'steps(1,jump-end)'},
+        {offset:.36,transform:settle(scale+(1-scale)*.53),color,opacity:1,textShadow:'0 0 6px #49ff6566',easing:'steps(1,jump-end)'},
+        {offset:.64,transform:settle(scale<1?1.045:1),color,opacity:1,textShadow:'0 0 3px #49ff6544',easing:'steps(1,jump-end)'},
+        {transform:settle(1),color,opacity:1,textShadow:'none'}
+      ],{duration,delay:(i*17)%90,fill:'forwards'}));
+    }
+    sizeTimer=setTimeout(finish,duration+100);
   }
   function finish() {
-    clearTimeout(hold); clearTimeout(failsafe); clearTimeout(window.spiderIntroFailSafe);
+    clearTimeout(hold); clearTimeout(failsafe); clearTimeout(phaseTimer); clearTimeout(sizeTimer); clearTimeout(window.spiderIntroFailSafe);
     cancelAnimationFrame(rainFrame);
-    root.classList.remove('sw-ready','sw-loading','sw-letter-stage');
+    root.classList.remove('sw-ready','sw-loading','sw-letter-stage','sw-page-revealed');
     for(const move of letterMoves)move.cancel();
-    letterMoves=[];
+    letterMoves=[];parked=[];
     flight?.cancel();fade?.cancel();
     mark.style.removeProperty('transform');
     screen.hidden=true;
@@ -385,16 +404,34 @@ if (direct && form) {
     root.classList.add('sw-ready');
     fit();last=0;rainFrame=requestAnimationFrame(paint);
     const letters=prepareLetters();
-    failsafe=setTimeout(finish,letters.length?3750:3250);
+    failsafe=setTimeout(finish,letters.length?5700:3250);
     hold=setTimeout(()=>{
       if(!active)return;
       const mobileScene=phone.matches&&letters.length>0;
-      draining=mobileScene;
-      const duration=mobileScene?2040:1060;
-      flight=mark.animate([{transform:first},{transform:'translate(0px,0px) scale(1)'}],{duration,easing:mobileScene?'cubic-bezier(.42,.05,.22,1)':'cubic-bezier(.69,0,.24,1)',fill:'forwards'});
-      fade=screen.animate([{opacity:1,offset:0},{opacity:1,offset:mobileScene?.38:.12},{opacity:0,offset:1}],{duration,easing:'ease-in-out',fill:'forwards'});
-      landLetters(letters);
-      flight.onfinish=finish;
+      if(!mobileScene){
+        flight=mark.animate([{transform:first},{transform:'translate(0px,0px) scale(1)'}],{duration:1060,easing:'cubic-bezier(.69,0,.24,1)',fill:'forwards'});
+        fade=screen.animate([{opacity:1,offset:0},{opacity:1,offset:.12},{opacity:0,offset:1}],{duration:1060,easing:'ease-in-out',fill:'forwards'});
+        flight.onfinish=finish;
+        return;
+      }
+      const landingTime=landLetters(letters);
+      phaseTimer=setTimeout(()=>{
+        if(!active)return;
+        draining=true;
+        const duration=1120;
+        flight=mark.animate([{transform:first},{transform:'translate(0px,0px) scale(1)'}],{duration,easing:'cubic-bezier(.42,.05,.22,1)',fill:'forwards'});
+        fade=screen.animate([
+          {opacity:1,offset:0,easing:'steps(1,jump-end)'},{opacity:1,offset:.34,easing:'steps(1,jump-end)'},
+          {opacity:.72,offset:.54,easing:'steps(1,jump-end)'},{opacity:.35,offset:.77,easing:'steps(1,jump-end)'},{opacity:0,offset:1}
+        ],{duration,fill:'forwards'});
+        flight.onfinish=()=>{
+          if(!active)return;
+          screen.hidden=true;
+          cancelAnimationFrame(rainFrame);
+          root.classList.add('sw-page-revealed');
+          phaseTimer=setTimeout(sizeLetters,80);
+        };
+      },landingTime+260);
     },1120);
   }
   if(root.classList.contains('sw-loading'))begin();

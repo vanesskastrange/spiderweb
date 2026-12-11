@@ -203,3 +203,11 @@ body{overflow-x:clip}
  .sw-letter-stage .masthead{z-index:23}
  .sw-letter-stage .hero-copy .button{visibility:hidden}
 }
+
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-letter-stage.sw-page-revealed .hero-copy .button,
+ .sw-letter-stage.sw-page-revealed .top .mobile-menu,
+ .sw-letter-stage.sw-page-revealed .top nav,
+ .sw-letter-stage.sw-page-revealed .top .brand>span{visibility:visible}
+ .sw-letter-stage.sw-page-revealed .masthead{background:#111210f5}
+}
