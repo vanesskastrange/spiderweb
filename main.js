@@ -383,7 +383,7 @@ if (direct && form) {
           ctx.save();ctx.fillStyle=tail;ctx.fillRect(c.x+step*.29,c.y-step*.4,1.15,step*1.75);ctx.restore();
         }
         ctx.fillText(glyph,c.x,c.y);
-        c.y+=step*c.v*(draining?1.12:1);
+        c.y+=step*c.v;
         if(!draining&&c.y>height+step*(3+c.p*11))c.y=-Math.random()*height*.45;
       }
     }
