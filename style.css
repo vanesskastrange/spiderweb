@@ -191,3 +191,8 @@ body{overflow-x:clip}
  .sw-matrix-glyph{display:inline-block}
  .sw-letter-stage .sw-matrix-glyph{opacity:0}
 }
+
+@media(max-width:720px){
+ .hero .hero-label,.hero-copy h1,.hero-copy h1 .accent,.hero-copy .lede{color:#57eb66}
+ .hero .hero-label .probe{background:#57eb66}
+}

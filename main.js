@@ -286,8 +286,8 @@ if (direct && form) {
       if(!box.width||!box.height)continue;
       const offset=Math.min(286,Math.max(46,box.top-7)+((i*37)%85));
       letterMoves.push(glyph.animate([
-        {transform:'translateY(-'+offset+'px)',opacity:0,color:'#85ff74',textShadow:'0 0 8px #49ff6588'},
-        {offset:.24,opacity:.88,color:'#92ff7e',textShadow:'0 0 6px #49ff6566'},
+        {transform:'translateY(-'+offset+'px)',opacity:0,color:'#57eb66',textShadow:'0 0 8px #49ff6588'},
+        {offset:.24,opacity:.88,color:'#57eb66',textShadow:'0 0 6px #49ff6566'},
         {offset:.84,opacity:1,textShadow:'0 0 2px #49ff6533'},
         {transform:'translateY(0)',opacity:1,color:getComputedStyle(glyph).color,textShadow:'none'}
       ],{delay:(i*53)%213,duration:620+(i*19)%120,easing:'cubic-bezier(.36,.02,.22,1)',fill:'forwards'}));
