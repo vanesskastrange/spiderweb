@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spiderwebdesign.cz/sitemap.xml
