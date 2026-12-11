@@ -19,17 +19,6 @@ if (typing && !reduced) {
     else typing.parentElement.classList.remove('typing');
   },240);
 }
-const web = document.querySelector('[data-web]');
-if (web && !reduced && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-  web.addEventListener('pointermove', ({clientX,clientY}) => {
-    const rect=web.getBoundingClientRect();
-    web.style.setProperty('--x',((clientX-rect.left)/rect.width-.5)*29+'px');
-    web.style.setProperty('--y',((clientY-rect.top)/rect.height-.5)*23+'px');
-  },{passive:true});
-  web.addEventListener('pointerleave', () => {
-    web.style.removeProperty('--x');web.style.removeProperty('--y');
-  });
-}
 const direct = document.querySelector('#direct-email');
 const form = document.querySelector('#brief');
 if (direct && form) {
