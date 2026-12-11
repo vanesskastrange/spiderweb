@@ -248,8 +248,7 @@ if (direct && form) {
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   if(!screen||!rain||!mark)return;
   let active=false, rainFrame=0, hold=0, failsafe=0, flight, fade, ctx, columns=[], width=0, height=0, last=0;
-  let step=18, draining=false, matrixLocked=false;
-  let heroLanes=new WeakMap();
+  let step=18, draining=false;
   const alphabet='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789{}[]()<>/;:=$#_+-.*&|';
 
   const phone=matchMedia('(max-width:720px)');
@@ -290,20 +289,25 @@ if (direct && form) {
     for(const glyph of letters){
       const box=glyph.getBoundingClientRect();
       if(!box.width||!box.height)continue;
-      const column=heroLanes.get(glyph);
-      if(!column)continue;
-      const lane=column.index, slot=taken.get(lane)||0;
+      const nearest=Math.max(0,Math.min(columns.length-1,Math.round((box.left-field.left)/step)));
+      let lane=nearest;
+      if(columns[nearest].p<=.61){
+        const lit=[nearest-1,nearest+1].filter(i=>columns[i]?.p>.61);
+        if(lit.length)lane=lit.sort((a,b)=>Math.abs(field.left+columns[a].x-box.left)-Math.abs(field.left+columns[b].x-box.left))[0];
+      }
+      const column=columns[lane], slot=taken.get(lane)||0;
       taken.set(lane,slot+1);
+      const dx=field.left+column.x-box.left;
       const lastHead=field.top+column.y-step*.8;
       const startCeiling=field.top+Math.min(9,box.top-field.top-74);
       const startY=lastHead-Math.max(0,Math.ceil((lastHead-startCeiling)/step)+slot)*step;
       const dy=startY-box.top;
       const finalStyle=getComputedStyle(glyph);
       const scale=step/(parseFloat(finalStyle.fontSize)||step);
-      const lanePose=(y)=>'translateY('+y+'px) scale('+scale+')';
+      const lanePose=(y)=>'translate('+dx+'px,'+y+'px) scale('+scale+')';
       const trail='#9dffa0';
-      const delay=Math.min(510,lane%347+slot*48);
-      const duration=1060+((lane*29)%238)+Math.min(135,slot*21);
+      const delay=((lane*13)%93)+Math.min(140,slot*32);
+      const duration=1280+((lane*29)%170)+Math.min(100,slot*17);
       lastLanding=Math.max(lastLanding,delay+duration);
       parked.push({glyph,scale,color:finalStyle.color});
       letterMoves.push(glyph.animate([
@@ -341,32 +345,10 @@ if (direct && form) {
     screen.hidden=true;
     screen.style.removeProperty('opacity');
     active=false;
-    draining=false;matrixLocked=false;
+    draining=false;
     document.dispatchEvent(new Event('spider:intro-end'));
   }
-  function alignRain(letters,bounds){
-    heroLanes=new WeakMap();
-    if(!letters.length)return;
-    const original=columns.filter(c=>!c.seeded);
-    const previous=columns.filter(c=>c.seeded);
-    const lanes=new Map();
-    for(const glyph of letters){
-      const box=glyph.getBoundingClientRect();
-      if(!box.width||!box.height)continue;
-      const x=box.left-bounds.left;
-      const key=Math.round(x*100)/100;
-      let lane=lanes.get(key);
-      if(!lane){
-        const prev=previous.find(c=>Math.abs(c.x-x)<.4);
-        lane=prev??{x,y:(Math.random()*1.08-.14)*height,v:.62+Math.random()*.91,p:.64+Math.random()*.24,seeded:true,index:Math.round(Math.abs(x)*117)%997};
-        lane.x=x;lanes.set(key,lane);
-      }
-      heroLanes.set(glyph,lane);
-    }
-    const vertical=[...lanes.values()];
-    columns=original.filter(c=>!vertical.some(v=>Math.abs(v.x-c.x)<step*.31)).concat(vertical);
-  }
-  function fit(letters) {
+  function fit() {
     const bounds=screen.getBoundingClientRect();
     width=bounds.width||innerWidth;height=bounds.height||innerHeight;
     const dpr=Math.min(devicePixelRatio||1,1.5);
@@ -378,9 +360,8 @@ if (direct && form) {
     ctx.fillStyle='#020603';ctx.fillRect(0,0,width,height);
     ctx.font=step+'px ui-monospace, monospace';
     columns=Array.from({length:Math.ceil(width/step)},(_,i)=>({x:i*step,y:(Math.random()*1.25-.18)*height,v:.7+Math.random()*1.2,p:Math.random()}));
-    alignRain(letters,bounds);
     for(const c of columns){for(let j=12;j>0;j--){
-      ctx.globalAlpha=Math.max(0,(c.seeded?.15:.29)*(1-j/13)*(0.35+c.p));
+      ctx.globalAlpha=Math.max(0,.29*(1-j/13)*(0.35+c.p));
       ctx.fillStyle='#19a63b';ctx.fillText(alphabet[Math.random()*alphabet.length|0],c.x,c.y-j*step);
     }}
     ctx.globalAlpha=1;
@@ -393,7 +374,6 @@ if (direct && form) {
       for(const c of columns){
         if(draining&&c.y>height+step*13)continue;
         const glyph=alphabet[Math.random()*alphabet.length|0];
-        if(c.seeded)ctx.globalAlpha=.53;
         ctx.fillStyle=c.p>.79?'#b8ff9a':c.p>.41?'#57eb66':'#25a244';
         if(c.p>.61){
           const tail=ctx.createLinearGradient(0,c.y-step*.4,0,c.y+step*1.35);
@@ -403,7 +383,6 @@ if (direct && form) {
           ctx.save();ctx.fillStyle=tail;ctx.fillRect(c.x+step*.29,c.y-step*.4,1.15,step*1.75);ctx.restore();
         }
         ctx.fillText(glyph,c.x,c.y);
-        if(c.seeded)ctx.globalAlpha=1;
         c.y+=step*c.v*(draining?1.12:1);
         if(!draining&&c.y>height+step*(3+c.p*11))c.y=-Math.random()*height*.45;
       }
@@ -424,9 +403,8 @@ if (direct && form) {
     const first='translate('+dx+'px,'+dy+'px) scale('+scale+')';
     mark.style.transform=first;
     root.classList.add('sw-ready');
+    fit();last=0;rainFrame=requestAnimationFrame(paint);
     const letters=prepareLetters();
-    fit(letters);last=0;rainFrame=requestAnimationFrame(paint);
-    if(letters.length&&document.fonts)document.fonts.ready.then(()=>{if(active&&!matrixLocked)alignRain(letters,screen.getBoundingClientRect());});
     failsafe=setTimeout(finish,letters.length?5700:3250);
     hold=setTimeout(()=>{
       if(!active)return;
@@ -437,7 +415,6 @@ if (direct && form) {
         flight.onfinish=finish;
         return;
       }
-      matrixLocked=true;
       const landingTime=landLetters(letters);
       phaseTimer=setTimeout(()=>{
         if(!active)return;
