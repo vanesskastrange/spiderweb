@@ -177,3 +177,23 @@ body{overflow-x:clip}
   .masthead .top .brand svg{inline-size:26px;block-size:26px}
   .hero-copy h1{margin-top:0}
 }
+
+/* Mobile: one continuous stage, with the original web behind the copy. */
+@media(max-width:720px){
+  .masthead .top{border-color:#88ba8725}
+  .top.menu-ready .mobile-menu{inline-size:44px;min-block-size:44px;padding:0;border:0;border-radius:4px}
+  .top .mobile-menu .mobile-menu-icon{inline-size:21px;block-size:9px;border-block:1px solid var(--lime)}
+  .top.menu-ready[data-open] .mobile-menu{background:#88ba8718}
+  .hero.wrap{width:100%;min-height:clamp(465px,calc(82svh - 42px),630px);display:grid;place-items:center;padding:clamp(35px,8svh,76px) 20px clamp(60px,12svh,118px);text-align:center}
+  .hero .hero-copy{width:min(100%,520px);padding:0}
+  .hero-copy h1{font-size:clamp(2.85rem,12.5vw,5.25rem);line-height:1;letter-spacing:-.072em;text-wrap:balance;margin:0 0 15px}
+  .hero-copy .lede{max-inline-size:25ch;margin:0 auto 25px;color:#c9d0c4;line-height:1.55}
+  .hero-copy .button{min-block-size:46px;padding-inline:14px 10px}
+  .hero .visual{position:absolute;inset:0;width:100%;height:auto;margin:0;border-radius:0;background:
+    radial-gradient(ellipse at 78% 58%,#314b3649 0%,transparent 65%),
+    radial-gradient(ellipse at 16% 9%,#55735923 0%,transparent 49%);
+  }
+  .hero .silk{inset:auto;top:50%;left:58%;width:min(110%,610px);height:auto;margin:0;aspect-ratio:690/550;transform:translate(-50%,-36%);mask-image:radial-gradient(ellipse at 54% 57%,#000 30%,#000c 64%,#0000 87%)}
+  .hero .silk>g[stroke]{opacity:.66}
+  .hero .visual[data-crawling=caught] .visual-caption{inset-block-end:13px;inset-inline-end:20px}
+}
