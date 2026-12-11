@@ -185,3 +185,9 @@ body{overflow-x:clip}
   .hero .button{color:#152218;background:#b9fa79;border-color:#c5ff8b;box-shadow:0 3px 21px #8cf65d55}
   @media(hover:hover) and (pointer:fine){.hero .button:hover{background:#151811;color:#c5ff8b}}
 }
+
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-matrix-word{display:inline-block;white-space:nowrap}
+ .sw-matrix-glyph{display:inline-block}
+ .sw-letter-stage .sw-matrix-glyph{opacity:0}
+}

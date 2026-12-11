@@ -250,10 +250,55 @@ if (direct && form) {
   let active=false, rainFrame=0, hold=0, failsafe=0, flight, fade, ctx, columns=[], width=0, height=0, last=0;
   let step=18;
   const alphabet='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789{}[]()<>/;:=$#_+-.*&|';
+
+  const phone=matchMedia('(max-width:720px)');
+  let letterMoves=[];
+  function prepareLetters(){
+    if(!phone.matches||motion.matches)return [];
+    const elements=document.querySelectorAll('.hero-label,.hero-copy h1,.hero-copy .lede');
+    for(const element of elements){
+      if(element.querySelector('.sw-matrix-glyph'))continue;
+      const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+      const texts=[];
+      for(let node=walker.nextNode();node;node=walker.nextNode()){if(/\S/.test(node.data))texts.push(node);}
+      for(const node of texts){
+        const frag=document.createDocumentFragment();
+        for(const token of node.data.split(/(\s+)/)){
+          if(!token)continue;
+          if(/^\s+$/.test(token)){frag.append(document.createTextNode(token));continue;}
+          const word=document.createElement('span');word.className='sw-matrix-word';
+          for(const char of Array.from(token)){
+            const glyph=document.createElement('span');glyph.className='sw-matrix-glyph';glyph.textContent=char;word.append(glyph);
+          }
+          frag.append(word);
+        }
+        node.replaceWith(frag);
+      }
+    }
+    const letters=[...document.querySelectorAll('.hero .sw-matrix-glyph')];
+    if(letters.length)root.classList.add('sw-letter-stage');
+    return letters;
+  }
+  function landLetters(letters){
+    if(!phone.matches||motion.matches)return;
+    for(const [i,glyph] of letters.entries()){
+      const box=glyph.getBoundingClientRect();
+      if(!box.width||!box.height)continue;
+      const offset=Math.min(286,Math.max(46,box.top-7)+((i*37)%85));
+      letterMoves.push(glyph.animate([
+        {transform:'translateY(-'+offset+'px)',opacity:0,color:'#85ff74',textShadow:'0 0 8px #49ff6588'},
+        {offset:.24,opacity:.88,color:'#92ff7e',textShadow:'0 0 6px #49ff6566'},
+        {offset:.84,opacity:1,textShadow:'0 0 2px #49ff6533'},
+        {transform:'translateY(0)',opacity:1,color:getComputedStyle(glyph).color,textShadow:'none'}
+      ],{delay:(i*53)%213,duration:620+(i*19)%120,easing:'cubic-bezier(.36,.02,.22,1)',fill:'forwards'}));
+    }
+  }
   function finish() {
     clearTimeout(hold); clearTimeout(failsafe); clearTimeout(window.spiderIntroFailSafe);
     cancelAnimationFrame(rainFrame);
-    root.classList.remove('sw-ready','sw-loading');
+    root.classList.remove('sw-ready','sw-loading','sw-letter-stage');
+    for(const move of letterMoves)move.cancel();
+    letterMoves=[];
     flight?.cancel();fade?.cancel();
     mark.style.removeProperty('transform');
     screen.hidden=true;
@@ -316,11 +361,13 @@ if (direct && form) {
     mark.style.transform=first;
     root.classList.add('sw-ready');
     fit();last=0;rainFrame=requestAnimationFrame(paint);
+    const letters=prepareLetters();
     failsafe=setTimeout(finish,3250);
     hold=setTimeout(()=>{
       if(!active)return;
       flight=mark.animate([{transform:first},{transform:'translate(0px,0px) scale(1)'}],{duration:1060,easing:'cubic-bezier(.69,0,.24,1)',fill:'forwards'});
       fade=screen.animate([{opacity:1,offset:0},{opacity:1,offset:.12},{opacity:0,offset:1}],{duration:1060,easing:'ease-in-out',fill:'forwards'});
+      landLetters(letters);
       flight.onfinish=finish;
     },1120);
   }
