@@ -205,7 +205,7 @@ if (direct && form) {
     function finish(){
       pose(1); spider.classList.add('spider-dead');
       const note=visual.querySelector('.spider-note');
-      if(note)note.textContent='// rip, pavouku';
+      if(note)note.textContent='// rip, pavouku :(';
     }
     if(motion.matches){finish();return;}
     const start=performance.now();
