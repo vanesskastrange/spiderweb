@@ -229,7 +229,7 @@ if (direct && form) {
   motion.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('spider:intro-end',sync);
-  window.addEventListener('keydown',e=>{if(e.key==='Escape'){paused=true;sync();}});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented){paused=true;sync();}});
   window.addEventListener('pagehide',()=>{if(frame){cancelAnimationFrame(frame);frame=0;last=null;}});
   window.addEventListener('pageshow',sync);
   if('IntersectionObserver' in window){

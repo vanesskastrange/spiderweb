@@ -141,7 +141,7 @@ body{overflow-x:clip}
 .mobile-menu{display:none}
 @media(max-width:720px){
   .wrap{width:min(100% - 40px,520px)}
-  .masthead .top{height:60px}
+  .masthead .top{height:60px;position:relative}
   .top.menu-ready .mobile-menu{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:0 10px 0 12px;border:1px solid #6e90765c;border-radius:6px;color:var(--ink);background:transparent;font:400 .78rem var(--mono);pointer-events:auto}
   .mobile-menu span{width:13px;height:7px;border-block:1px solid var(--lime)}
   .top.menu-ready .route-nav{display:none;position:absolute;inset:auto 0 auto auto;top:calc(100% + 6px);min-width:min(220px,100%);background:var(--bg);border:1px solid #6e90765c;border-radius:8px;padding:6px 12px;box-shadow:0 12px 20px #0005;pointer-events:auto}
