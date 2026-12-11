@@ -77,3 +77,16 @@ body{overflow-x:clip}
 @media(max-width:440px){.top .brand{gap:6px;font-size:.95rem}.top .brand svg{width:24px;height:24px}.top nav{gap:clamp(7px,2.4vw,14px);padding-right:5px;font-size:.73rem}}
 
 @media(max-width:720px){.silk{width:calc(100% - 23px);height:calc(100% - 28px)}}
+
+/* The web keeps its native proportions and can run below the hero's edge. */
+.hero-copy .lede{max-inline-size:37ch;text-wrap:pretty}
+.hero-copy h1{max-inline-size:100%}
+@media(min-width:721px){
+  .hero{min-height:min(450px,calc(100svh - 60px));align-content:center;padding-block:clamp(23px,5svh,51px) 9px}
+  .hero-copy{padding-inline-start:clamp(12px,3vw,46px)}
+  .hero-tail{padding-inline-start:clamp(12px,3vw,46px)}
+  .hero-copy h1{font-size:clamp(3.2rem,min(7.2vw,13.2svh),6.55rem);white-space:nowrap;margin-block:clamp(15px,3.8svh,30px) clamp(17px,3.5svh,28px)}
+  .hero-copy .lede{margin-bottom:clamp(20px,4.4svh,34px)}
+  .hero .visual{left:16%;inset-block:0 56px}
+  .hero .silk{inset:auto;top:clamp(-40px,-3svh,-16px);left:42%;margin:0;transform:translateX(-40%);width:min(82%,clamp(455px,51vw,745px));height:auto;aspect-ratio:690/550;mask-image:linear-gradient(to right,#0003 1%,#0009 24%,#000 46%)}
+}

@@ -111,28 +111,33 @@ if (direct && form) {
   around(5,1,.85,19); across(4,1.2,15);
   let frame=0,last=null,index=0,progress=0,angle=null,seen=true,paused=false;
   let direction=1,dwell=0,pace=0,flee=0,lastPointer=0;
+  let returning=false, lowerEdge=Infinity;
   let position=path[0].points[0],tangent=[1,0];
   const inIntro=()=>document.documentElement.classList.contains('sw-loading');
   const fine=matchMedia('(hover: hover) and (pointer: fine)');
   const hit=make('circle',{r:25,cx:0,cy:1,fill:'transparent',class:'spider-hit'},spider);
+  function measureEdge(){
+    const m=svg.getScreenCTM();
+    lowerEdge=m&&m.d>0?(visual.getBoundingClientRect().bottom-m.f)/m.d+5:Infinity;
+  }
   function render(leg,d,dt){
     const j=Math.max(1,leg.lengths.findIndex(l=>l>=d));
     const a=leg.points[j-1],b=leg.points[j],segment=leg.lengths[j]-leg.lengths[j-1];
     position=lerp(a,b,segment?Math.max(0,Math.min(1,(d-leg.lengths[j-1])/segment)):0);
     tangent=[b[0]-a[0],b[1]-a[1]];
     const next=90+Math.atan2(tangent[1]*direction,tangent[0]*direction)*180/Math.PI;
-    angle=angle===null?next:angle+(mod(next-angle+180,360)-180)*(1-Math.exp(-dt*(flee>0?19:6)));
+    angle=angle===null?next:angle+(mod(next-angle+180,360)-180)*(1-Math.exp(-dt*(flee>0||returning?19:6)));
     spider.setAttribute('transform','translate('+position[0].toFixed(2)+' '+position[1].toFixed(2)+') rotate('+angle.toFixed(2)+')');
   }
   function loop(now){
     if(last===null)last=now;
     const dt=Math.max(0,Math.min(.06,(now-last)/1000));
     last=now; let leg=path[index];
-    const isFleeing=flee>0;
+    const isFleeing=flee>0||returning;
     flee=Math.max(0,flee-dt);
     if(isFleeing)dwell=0;else dwell=Math.max(0,dwell-dt);
     const remain=direction>0?leg.length-progress:progress;
-    const want=dwell>0?0:isFleeing?leg.speed*(1+7.1*Math.min(1,flee/.44)):leg.speed*Math.min(1,Math.max(.32,remain/21));
+    const want=dwell>0?0:returning?Math.max(58,leg.speed*3.4):isFleeing?leg.speed*(1+7.1*Math.min(1,flee/.44)):leg.speed*Math.min(1,Math.max(.32,remain/21));
     pace+=(want-pace)*(1-Math.exp(-dt*(isFleeing?22:4.7)));
     progress+=dt*pace*direction;
     if((direction>0&&progress>=leg.length)||(direction<0&&progress<=0)){
@@ -143,6 +148,8 @@ if (direct && form) {
       if(!isFleeing)pace=0;
     }
     render(leg,Math.min(leg.length,Math.max(0,progress)),dt);
+    if(!returning&&position[1]>lowerEdge){direction*=-1;returning=true;flee=0;dwell=0;}
+    else if(returning&&position[1]<lowerEdge-28){returning=false;}
     svg.classList.toggle('loom-walking',pace>3&&dwell===0);
     svg.classList.toggle('loom-startled',isFleeing);
     frame=requestAnimationFrame(loop);
@@ -154,7 +161,7 @@ if (direct && form) {
     visual.dataset.crawling=run?'running':'paused';
   }
   function dodge(e){
-    if(!fine.matches||e.pointerType!=='mouse'||!frame)return;
+    if(!fine.matches||e.pointerType!=='mouse'||!frame||returning)return;
     if(e.type==='pointermove' && (e.timeStamp-lastPointer<110 || Math.hypot(e.movementX,e.movementY)<2))return;
     lastPointer=e.timeStamp;
     const ctm=svg.getScreenCTM();if(!ctm)return;
@@ -169,6 +176,9 @@ if (direct && form) {
   hit.addEventListener('pointerenter',dodge);
   hit.addEventListener('pointermove',dodge);
   render(path[0],0,0);
+  measureEdge();
+  if('ResizeObserver' in window){const edges=new ResizeObserver(measureEdge);edges.observe(visual);edges.observe(svg);}
+  window.addEventListener('resize',measureEdge,{passive:true});
   motion.addEventListener('change',sync);
   document.addEventListener('visibilitychange',sync);
   document.addEventListener('spider:intro-end',sync);
