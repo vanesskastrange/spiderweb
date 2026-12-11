@@ -193,7 +193,7 @@ body{overflow-x:clip}
 }
 
 @media(max-width:720px){
- .hero .hero-label,.hero-copy h1,.hero-copy h1 .accent,.hero-copy .lede{color:#57eb66}
+ .hero .hero-label,.hero-copy h1,.hero-copy h1 .accent,.hero-copy .lede{color:#9dffa0;text-shadow:0 0 5px #83ff85b3,0 0 12px #5eff7960}
  .hero .hero-label .probe{background:#57eb66}
 }
 
