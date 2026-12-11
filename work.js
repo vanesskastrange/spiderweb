@@ -21,3 +21,14 @@
     else{visible=true;sync()}
   }
 })();
+
+(() => {
+  const title=document.querySelector('[data-build-label]');
+  if(!title||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  title.classList.add('awaiting-type');
+  let seen=false;
+  const show=()=>{if(seen&&!document.documentElement.classList.contains('sw-loading'))title.classList.add('is-written')};
+  document.addEventListener('spider:intro-end',show,{once:true});
+  const watch=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){seen=true;watch.disconnect();show();}},{threshold:.45});
+  watch.observe(title);
+})();
