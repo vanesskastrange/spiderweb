@@ -180,7 +180,9 @@ body{overflow-x:clip}
   .hero .silk #depth stop:nth-child(2){stop-color:#80e96f;stop-opacity:.7}
   .hero .silk #depth stop:nth-child(3){stop-color:#57bd54;stop-opacity:.29}
   .hero .silk>g[fill]:not([fill="none"])>circle{fill:#b5ff79;filter:drop-shadow(0 0 4px #80fb57)}
-  .hero .loom-spider{filter:drop-shadow(0 0 4px #9cff5e)}
+  .hero .loom-spider{filter:drop-shadow(0 0 3px #8bff8ad9) drop-shadow(0 0 8px #5eff7985)}
+  .hero .loom-spider:not(.spider-dead) ellipse{fill:#b8ffa1}
+  .hero .loom-spider:not(.spider-dead) .legs[stroke="#b9e27f"]{stroke:#d2ffce}
   .hero .loom-spider.spider-dead{filter:grayscale(1);opacity:.72}
   .hero .button{color:#152218;background:#b9fa79;border-color:#c5ff8b;box-shadow:0 3px 21px #8cf65d55}
   @media(hover:hover) and (pointer:fine){.hero .button:hover{background:#151811;color:#c5ff8b}}
