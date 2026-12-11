@@ -304,15 +304,15 @@ if (direct && form) {
       const finalStyle=getComputedStyle(glyph);
       const scale=step/(parseFloat(finalStyle.fontSize)||step);
       const lanePose=(y)=>'translate('+dx+'px,'+y+'px) scale('+scale+')';
-      const trail=column.p>.79?'#b8ff9a':column.p>.41?'#57eb66':'#25a244';
+      const trail='#9dffa0';
       const delay=((lane*13)%93)+Math.min(140,slot*32);
       const duration=1280+((lane*29)%170)+Math.min(100,slot*17);
       lastLanding=Math.max(lastLanding,delay+duration);
       parked.push({glyph,scale,color:finalStyle.color});
       letterMoves.push(glyph.animate([
-        {transformOrigin:'left top',transform:lanePose(dy),opacity:0,color:trail,textShadow:'0 0 7px '+trail},
-        {offset:.14,transform:lanePose(dy*.79),opacity:.92,color:trail,textShadow:'0 0 6px '+trail},
-        {offset:.48,transform:lanePose(dy*.35),opacity:1,color:trail,textShadow:'0 0 4px '+trail},
+        {transformOrigin:'left top',transform:lanePose(dy),opacity:0,color:trail,textShadow:'0 0 5px #83ff85b3,0 0 10px #5eff7960'},
+        {offset:.14,transform:lanePose(dy*.79),opacity:.98,color:trail,textShadow:'0 0 5px #83ff85b3,0 0 10px #5eff7960'},
+        {offset:.48,transform:lanePose(dy*.35),opacity:1,color:trail,textShadow:'0 0 5px #83ff85a0,0 0 9px #5eff7952'},
         {offset:.86,transform:'translate(0,0) scale('+scale+')',opacity:1,color:trail,textShadow:'0 0 3px #49ff6555'},
         {transform:'translate(0,0) scale('+scale+')',opacity:1,color:finalStyle.color,textShadow:'0 0 3px #49ff6544'}
       ],{delay,duration,easing:'cubic-bezier(.27,.1,.36,1)',fill:'forwards'}));
