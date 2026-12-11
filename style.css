@@ -134,3 +134,6 @@ body{overflow-x:clip}
 .loom-spider{transition:filter .55s ease,opacity .55s ease}
 .loom-spider.spider-dead{filter:grayscale(1);opacity:.72}
 .catch-thread{stroke:#adbdac;stroke-width:1;stroke-opacity:.82;vector-effect:non-scaling-stroke;pointer-events:none}
+
+.loom-spider:focus,.loom-spider:focus-visible,.loom-spider .spider-hit:focus{outline:none}
+.loom-spider,.loom-spider .spider-hit{-webkit-tap-highlight-color:transparent}
