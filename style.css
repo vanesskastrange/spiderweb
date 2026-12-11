@@ -124,3 +124,6 @@ body{overflow-x:clip}
 .route-page .builds h1{font:400 clamp(2rem,4vw,3.8rem)/1.15 var(--mono);letter-spacing:-.045em;margin:0 0 15px}
 .route-page .builds h1 .route-slash{color:var(--lime)}
 @media(max-width:480px){.top .route-nav{display:grid;grid-template-columns:repeat(2,max-content);gap:3px 12px;font-size:.73rem}}
+
+.section-label{color:var(--lime);font-family:var(--mono);letter-spacing:.025em}
+.section-intro .section-label,.rates-intro .section-label{color:#365d27}
