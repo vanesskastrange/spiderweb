@@ -279,7 +279,7 @@ if (direct && form) {
     },1120);
   }
   if(root.classList.contains('sw-loading'))begin();
-  window.addEventListener('pageshow',e=>{if(e.persisted&&!motion.matches)begin()});
+  window.addEventListener('pageshow',e=>{if(e.persisted&&!motion.matches&&!root.hasAttribute('data-skip-intro-on-history'))begin()});
   motion.addEventListener('change',()=>{if(motion.matches&&active)finish()});
 })();
 
