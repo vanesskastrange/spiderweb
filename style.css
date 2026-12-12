@@ -231,3 +231,9 @@ body{overflow-x:clip}
   100%{visibility:visible;opacity:1}
  }
 }
+
+/* Mobile title: the same lowercase lettering in the rain and after landing. */
+@media(max-width:720px){
+ .hero-copy h1{text-transform:lowercase}
+ .hero-copy h1 .accent{display:none}
+}
