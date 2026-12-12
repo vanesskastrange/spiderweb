@@ -203,11 +203,12 @@ body{overflow-x:clip}
  .sw-letter-stage .hero{isolation:auto;overflow:visible}
  .sw-letter-stage .hero-copy,.sw-letter-stage .hero-label{z-index:22}
  .sw-letter-stage .masthead{z-index:23}
+ .sw-letter-stage .hero-label,
+ .sw-letter-stage .hero-copy .lede,
  .sw-letter-stage .hero-copy .button{visibility:hidden}
 }
 
 @media(max-width:720px) and (prefers-reduced-motion:no-preference){
- .sw-letter-stage.sw-page-revealed .hero-copy .button,
  .sw-letter-stage.sw-page-revealed .top .mobile-menu,
  .sw-letter-stage.sw-page-revealed .top nav,
  .sw-letter-stage.sw-page-revealed .top .brand>span{visibility:visible}
@@ -217,4 +218,16 @@ body{overflow-x:clip}
 @media(max-width:720px) and (prefers-reduced-motion:no-preference){
  .sw-letter-stage .hero-label .probe{visibility:hidden}
  .sw-letter-stage.sw-page-revealed .matrix-screen{pointer-events:none}
+}
+
+/* Mobile boot: only the title lands in the rain. The rest switches on after the logo docks. */
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-letter-stage.sw-page-revealed .hero-label{animation:sw-hero-boot 96ms steps(1,end) 85ms both}
+ .sw-letter-stage.sw-page-revealed .hero-copy .lede{animation:sw-hero-boot 96ms steps(1,end) 205ms both}
+ .sw-letter-stage.sw-page-revealed .hero-copy .button{animation:sw-hero-boot 96ms steps(1,end) 325ms both}
+ @keyframes sw-hero-boot{
+  0%{visibility:hidden;opacity:0}
+  50%{visibility:visible;opacity:.65}
+  100%{visibility:visible;opacity:1}
+ }
 }

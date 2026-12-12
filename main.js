@@ -255,7 +255,7 @@ if (direct && form) {
   let letterMoves=[], parked=[], phaseTimer=0, sizeTimer=0;
   function prepareLetters(){
     if(!phone.matches||motion.matches)return [];
-    const elements=document.querySelectorAll('.hero-label,.hero-copy h1,.hero-copy .lede');
+    const elements=document.querySelectorAll('.hero-copy h1');
     for(const element of elements){
       if(element.querySelector('.sw-matrix-glyph'))continue;
       const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
@@ -275,7 +275,7 @@ if (direct && form) {
         node.replaceWith(frag);
       }
     }
-    const letters=[...document.querySelectorAll('.hero .sw-matrix-glyph')];
+    const letters=[...document.querySelectorAll('.hero-copy h1 .sw-matrix-glyph')];
     if(letters.length)root.classList.add('sw-letter-stage');
     return letters;
   }
