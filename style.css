@@ -232,8 +232,8 @@ body{overflow-x:clip}
  }
 }
 
-/* Mobile title: the same lowercase lettering in the rain and after landing. */
-@media(max-width:720px){
- .hero-copy h1{text-transform:lowercase}
- .hero-copy h1 .accent{display:none}
+/* Only the Matrix staging uses lowercase, without the title's full stop. */
+@media(max-width:720px) and (prefers-reduced-motion:no-preference){
+ .sw-letter-stage .hero-copy h1{text-transform:lowercase}
+ .sw-letter-stage .hero-copy h1 .accent{display:none}
 }
